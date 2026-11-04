@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
         uniqueConstraints = {
                 @UniqueConstraint(
                         name = "uk_processed_event_id",
-                        columnNames = "even_id"
+                        columnNames = "event_id"
                 )
         }
 )
