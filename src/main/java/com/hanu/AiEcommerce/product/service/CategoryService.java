@@ -9,6 +9,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class CategoryService {
@@ -30,6 +32,14 @@ public class CategoryService {
         category = categoryRepository.save(category);
 
         return mapToCategoryResponse(category);
+    }
+
+    @Transactional
+    public List<CategoryResponse> getAllCategories() {
+        return categoryRepository.findAll()
+                .stream()
+                .map(this::mapToCategoryResponse)
+                .toList();
     }
 
 

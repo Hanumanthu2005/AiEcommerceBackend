@@ -124,6 +124,11 @@ public class SecurityConfig {
                         ).permitAll()
 
                         .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/v1/categories"
+                        ).authenticated()
+
+                        .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/v1/categories"
                         ).hasAnyRole("ADMIN", "SELLER")
