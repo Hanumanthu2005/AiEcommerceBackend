@@ -57,7 +57,8 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
                 "http://localhost:3000",
-                "http://localhost:5173"
+                "http://localhost:5173",
+                "https://aiecommercefrontend.netlify.app/"
         ));
 
         config.setAllowedMethods(List.of(
